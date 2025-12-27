@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💗</title>
+
+<style>
+body {
+  background: white;
+  color: #ff69b4;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#box {
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  border: 2px solid #ffb6c1;
+  border-radius: 8px;
+  outline: none;
+}
+
+.message {
+  font-size: 22px;
+  margin-top: 20px;
+  display: none;
+  opacity: 0;
+  white-space: pre-wrap;
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.word.show {
+  opacity: 1;
+  transform: scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <input type="password" id="password" placeholder="Enter password 💗">
+  <div id="firstMessage" class="message">❤️ bhbkkkkkkk... ❤️</div>
+  <div id="secondMessage" class="message"></div>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+const passInput = document.getElementById("password");
+const firstMessage = document.getElementById("firstMessage");
+const secondMessage = document.getElementById("secondMessage");
+const music = document.getElementById("music");
+
+// الرسالة الحقيقية اللي انت عايزها
+const finalMessage = "bosy ya dana ana a3adt afkar hba abl ma a3mel keda bas olt ab3atlk el massage de ka ta3ber 3an hoby w aho a2ol kol elly fe alby ana habetek 3lshan enty mokhtalefa habetk mn awel ma shoftk haset eno aywa heya de elly ana bfkar feha 3latol sha8la 3a2ly w baly 3latol bfkar feke nfsy akhaleke mabsota w far7ana fa loveeeeee u danaaaaaaaaaaaa 💕💕";
+
+// function لاظهار الكلام كلمة كلمة مع animation
+function showMessageAnimation(text, container) {
+  container.innerHTML = "";
+  const words = text.split(" ");
+  words.forEach(word => {
+    const span = document.createElement("span");
+    span.innerHTML = word + " ";
+    span.className = "word";
+    container.appendChild(span);
+  });
+  let i = 0;
+  const interval = setInterval(() => {
+    const spans = container.querySelectorAll(".word");
+    spans[i].classList.add("show");
+    i++;
+    if(i >= spans.length) clearInterval(interval);
+  }, 150); // سرعة ظهور الكلمات أسرع
+}
+
+passInput.addEventListener("input", () => {
+  if (passInput.value === "love") {
+    passInput.style.display = "none";
+    
+    // اظهار الرسالة الأولى
+    firstMessage.style.display = "block";
+    firstMessage.style.opacity = 1;
+
+    // بعد 4 ثواني تظهر الرسالة الحقيقية
+    setTimeout(() => {
+      firstMessage.style.display = "none";
+      secondMessage.style.display = "block";
+      secondMessage.style.opacity = 1;
+
+      // تشغيل الأغنية
+      music.play();
+
+      // اظهار الرسالة الحقيقية مع animation
+      showMessageAnimation(finalMessage, secondMessage);
+
+    }, 1200); // 1.2 ثواني
+  }
+});
+</script>
+
+</body>
+</html>
